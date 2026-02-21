@@ -73,10 +73,6 @@ func (s ParcelStore) GetByClient(client int) ([]Parcel, error) {
 	if err = rows.Err(); err != nil {
 		return nil, err
 	}
-	// Errors From Closing Result sets
-	if err = rows.Close(); err != nil {
-		return nil, err
-	}
 
 	return res, nil
 }
